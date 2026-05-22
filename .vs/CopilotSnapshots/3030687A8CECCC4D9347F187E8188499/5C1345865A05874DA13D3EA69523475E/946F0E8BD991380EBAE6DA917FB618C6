@@ -1,0 +1,19 @@
+﻿cmake_minimum_required(VERSION 3.20)
+project(DeferredRHI LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+add_executable(DeferredRHI
+    src/main.cpp
+    src/core/Engine.cpp
+    src/core/Window.cpp
+    src/rhi/RHIThread.cpp
+    src/rhi/D3D12RHI.cpp
+    src/renderer/RenderThread.cpp
+    src/renderer/DeferredRenderer.cpp
+)
+
+target_include_directories(DeferredRHI PRIVATE src)
+
+target_link_libraries(DeferredRHI PRIVATE d3d12 dxgi dxguid)

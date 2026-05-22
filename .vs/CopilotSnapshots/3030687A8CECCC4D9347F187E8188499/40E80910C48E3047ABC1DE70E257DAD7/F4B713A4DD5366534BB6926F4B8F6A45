@@ -1,0 +1,23 @@
+﻿#include "rhi/RHICommandList.h"
+
+void RHICommandList::Reset(ID3D12GraphicsCommandList* commandList)
+{
+    commandList_ = commandList;
+}
+
+void RHICommandList::SetRenderTargets(const RHIRenderTarget& targets)
+{
+    (void)targets;
+}
+
+void RHICommandList::Transition(RHITexture* texture, RHIResourceState from, RHIResourceState to)
+{
+    (void)texture;
+    (void)from;
+    (void)to;
+}
+
+void RHICommandList::Close()
+{
+    commandList_ = nullptr;
+}

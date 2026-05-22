@@ -1,0 +1,16 @@
+﻿#include "renderer/Passes/CompositePass.h"
+
+void CompositePass::Setup(RenderGraphBuilder& builder, RHITexture* backBuffer, const RHIRenderTarget& lightingTargets)
+{
+    builder.Read(lightingTargets.lighting);
+    builder.Write(backBuffer);
+}
+
+void CompositePass::Execute(RHICommandList& commandList, RHITexture* backBuffer, const RHIRenderTarget& lightingTargets)
+{
+    (void)lightingTargets;
+    RHIRenderTarget target;
+    target.lighting = backBuffer;
+    commandList.SetRenderTargets(target);
+    commandList.SetPipelineState(pipelineState_);
+}

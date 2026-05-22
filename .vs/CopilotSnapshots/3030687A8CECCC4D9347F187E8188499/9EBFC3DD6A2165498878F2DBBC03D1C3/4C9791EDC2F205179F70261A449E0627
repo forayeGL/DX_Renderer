@@ -1,0 +1,18 @@
+﻿#include "rhi/RHIPipelineState.h"
+
+RHIPipelineState::RHIPipelineState(const RHIPipelineStateDesc& desc)
+    : desc_(desc)
+{
+}
+
+RHIPipelineState* PipelineStateCache::GetOrCreate(const RHIPipelineStateDesc& desc)
+{
+    auto it = cache_.find(desc.name);
+    if (it != cache_.end())
+    {
+        return &it->second;
+    }
+
+    auto inserted = cache_.emplace(desc.name, RHIPipelineState(desc));
+    return &inserted.first->second;
+}

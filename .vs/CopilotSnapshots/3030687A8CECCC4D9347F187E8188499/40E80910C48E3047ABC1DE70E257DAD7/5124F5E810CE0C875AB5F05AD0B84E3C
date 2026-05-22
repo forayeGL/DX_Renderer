@@ -1,0 +1,30 @@
+﻿#include "renderer/Passes/GBufferPass.h"
+
+void GBufferPass::Setup(RenderGraphBuilder& builder, RHIRenderTarget& gbufferTargets)
+{
+    RHITextureDesc baseColorDesc;
+    baseColorDesc.name = "GBufferBaseColor";
+    baseColorDesc.renderTarget = true;
+
+    RHITextureDesc normalDesc = baseColorDesc;
+    normalDesc.name = "GBufferNormal";
+
+    RHITextureDesc depthDesc = baseColorDesc;
+    depthDesc.name = "GBufferDepth";
+    depthDesc.depthStencil = true;
+    depthDesc.format = DXGI_FORMAT_D32_FLOAT;
+
+    gbufferTargets.color = builder.CreateTexture(baseColorDesc);
+    gbufferTargets.normal = builder.CreateTexture(normalDesc);
+    gbufferTargets.depth = builder.CreateTexture(depthDesc);
+
+    builder.Write(gbufferTargets.color);
+    builder.Write(gbufferTargets.normal);
+    builder.Write(gbufferTargets.depth);
+}
+
+void GBufferPass::Execute(RHICommandList& commandList, const DrawList& drawList)
+{
+    (void)drawList;
+    commandList.SetRenderTargets(RHIRenderTarget{});
+}

@@ -1,0 +1,20 @@
+﻿#include "renderer/DeferredRenderer.h"
+
+void DeferredRenderer::Initialize(RHIThread* rhiThread)
+{
+    rhiThread_ = rhiThread;
+}
+
+void DeferredRenderer::RenderFrame()
+{
+    rhiThread_->Enqueue([](D3D12RHI& rhi)
+    {
+        rhi.BeginFrame();
+        rhi.EndFrame();
+    });
+    rhiThread_->Flush();
+}
+
+void DeferredRenderer::Shutdown()
+{
+}

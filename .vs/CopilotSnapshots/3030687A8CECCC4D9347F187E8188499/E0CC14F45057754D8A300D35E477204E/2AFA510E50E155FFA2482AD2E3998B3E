@@ -1,0 +1,38 @@
+﻿#include "renderer/Passes/LightPass.h"
+
+void LightPass::Setup(RenderGraphBuilder& builder, RHIRenderTarget& lightingTargets, const RHIRenderTarget& gbufferTargets)
+{
+    RHITextureDesc lightingDesc;
+    lightingDesc.name = "Lighting";
+    lightingDesc.renderTarget = true;
+    lightingDesc.width = 1280;
+    lightingDesc.height = 720;
+
+    lightingTargets.lighting = builder.CreateTexture(lightingDesc);
+
+    builder.Read(gbufferTargets.color);
+    builder.Read(gbufferTargets.normal);
+    builder.Read(gbufferTargets.depth);
+    builder.Write(lightingTargets.lighting);
+}
+
+void LightPass::Execute(RHICommandList& commandList, const RHIRenderTarget& lightingTargets, const RHIRenderTarget& gbufferTargets)
+{
+    (void)gbufferTargets;
+    commandList.SetRenderTargets(lightingTargets);
+    commandList.SetPipelineState(pipelineState_);
+    if (lightingTargets.lighting)
+    {
+        const float clearLighting[4] = { 0.8f, 0.8f, 0.8f, 1.0f };
+        commandList.ClearRenderTarget(lightingTargets.lighting, clearLighting);
+    }
+}
+
+void LightPass::ExecuteComposite(RHICommandList& commandList, RHITexture* backBuffer, const RHIRenderTarget& lightingTargets)
+{
+    (void)lightingTargets;
+    RHIRenderTarget target;
+    target.lighting = backBuffer;
+    commandList.SetRenderTargets(target);
+    commandList.SetPipelineState(pipelineState_);
+}

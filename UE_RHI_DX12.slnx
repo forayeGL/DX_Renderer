@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="UE_RHI_DX12/UE_RHI_DX12.vcxproj" />
+</Solution>

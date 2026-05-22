@@ -1,0 +1,116 @@
+﻿#include "renderer/RenderGraph.h"
+
+RenderPass::RenderPass(const std::string& name, SetupFunc setup, ExecuteFunc execute)
+    : name_(name)
+    , setup_(std::move(setup))
+    , execute_(std::move(execute))
+{
+}
+
+void RenderPass::Setup(RenderGraphBuilder& builder)
+{
+    if (setup_)
+    {
+        setup_(builder);
+    }
+}
+
+void RenderPass::Execute(RHICommandList& commandList)
+{
+    if (execute_)
+    {
+        execute_(commandList);
+    }
+}
+
+void RenderPass::SetResources(const std::vector<RHITexture*>& reads, const std::vector<RHITexture*>& writes)
+{
+    reads_ = reads;
+    writes_ = writes;
+}
+
+RenderGraphBuilder::RenderGraphBuilder(D3D12RHI& rhi, std::vector<RHITexture*>& textures)
+    : rhi_(rhi)
+    , ownedTextures_(textures)
+{
+}
+
+RHITexture* RenderGraphBuilder::CreateTexture(const RHITextureDesc& desc)
+{
+    auto* texture = rhi_.CreateTexture(desc);
+    ownedTextures_.push_back(texture);
+    return texture;
+}
+
+void RenderGraphBuilder::Read(RHITexture* texture)
+{
+    reads_.push_back(texture);
+}
+
+void RenderGraphBuilder::Write(RHITexture* texture)
+{
+    writes_.push_back(texture);
+}
+
+RenderPass& RenderGraph::AddPass(const std::string& name, RenderPass::SetupFunc setup, RenderPass::ExecuteFunc execute)
+{
+    passes_.emplace_back(name, std::move(setup), std::move(execute));
+    return passes_.back();
+}
+
+void RenderGraph::Compile(D3D12RHI& rhi)
+{
+    ownedTextures_.clear();
+    for (auto& pass : passes_)
+    {
+        RenderGraphBuilder builder(rhi, ownedTextures_);
+        pass.Setup(builder);
+        pass.SetResources(builder.GetReads(), builder.GetWrites());
+    }
+}
+
+void RenderGraph::Execute(RHICommandList& commandList)
+{
+    for (auto& pass : passes_)
+    {
+        for (auto* texture : pass.GetWrites())
+        {
+            if (!texture)
+            {
+                continue;
+            }
+
+            RHIResourceState targetState = texture->GetDesc().depthStencil ? RHIResourceState::DepthWrite : RHIResourceState::RenderTarget;
+            commandList.Transition(texture, texture->GetState(), targetState);
+            auto width = texture->GetDesc().width;
+            auto height = texture->GetDesc().height;
+            if (width > 0 && height > 0)
+            {
+                commandList.SetViewport(static_cast<float>(width), static_cast<float>(height));
+                commandList.SetScissor(static_cast<int>(width), static_cast<int>(height));
+            }
+        }
+
+        for (auto* texture : pass.GetReads())
+        {
+            if (!texture)
+            {
+                continue;
+            }
+
+            commandList.Transition(texture, texture->GetState(), RHIResourceState::ShaderResource);
+        }
+
+        pass.Execute(commandList);
+    }
+}
+
+void RenderGraph::Reset()
+{
+    for (auto* texture : ownedTextures_)
+    {
+        delete texture;
+    }
+    ownedTextures_.clear();
+    passes_.clear();
+}

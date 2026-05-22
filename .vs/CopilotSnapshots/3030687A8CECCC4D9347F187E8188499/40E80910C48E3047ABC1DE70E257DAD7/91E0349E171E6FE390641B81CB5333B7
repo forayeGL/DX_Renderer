@@ -1,0 +1,25 @@
+﻿#pragma once
+
+#include "rhi/RHIThread.h"
+#include "renderer/RenderGraph.h"
+#include "renderer/Scene.h"
+#include "renderer/Passes/GBufferPass.h"
+#include "renderer/Passes/LightPass.h"
+
+class DeferredRenderer
+{
+public:
+    void Initialize(RHIThread* rhiThread);
+    void RenderFrame();
+    void Shutdown();
+
+private:
+    RHIThread* rhiThread_ = nullptr;
+    RenderGraph renderGraph_;
+    Scene scene_;
+    ViewInfo view_{};
+    GBufferPass gbufferPass_;
+    LightPass lightPass_;
+    RHIRenderTarget gbufferTargets_{};
+    RHIRenderTarget lightingTargets_{};
+};

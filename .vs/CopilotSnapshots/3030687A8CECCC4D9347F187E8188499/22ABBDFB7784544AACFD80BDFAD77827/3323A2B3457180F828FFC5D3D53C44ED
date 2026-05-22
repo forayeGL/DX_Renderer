@@ -1,0 +1,27 @@
+﻿#pragma once
+
+#include <vector>
+#include <d3d12.h>
+#include "rhi/RHIResources.h"
+
+class RHICommandList
+{
+public:
+    void Reset(ID3D12GraphicsCommandList* commandList);
+    void SetRenderTargets(const RHIRenderTarget& targets);
+    void Transition(RHITexture* texture, RHIResourceState from, RHIResourceState to);
+    void ClearRenderTarget(RHITexture* texture, const float color[4]);
+    void ClearDepthStencil(RHITexture* texture, float depth);
+    void SetViewport(float width, float height);
+    void SetScissor(int width, int height);
+    void SetPipelineState(class RHIPipelineState* pipelineState);
+    void BindTexture(RHITexture* texture, uint32_t slot);
+    void SetPrimitiveTopology(D3D12_PRIMITIVE_TOPOLOGY topology);
+    void DrawFullscreenTriangle();
+    void Close();
+
+    ID3D12GraphicsCommandList* GetNative() const { return commandList_; }
+
+private:
+    ID3D12GraphicsCommandList* commandList_ = nullptr;
+};

@@ -1,0 +1,47 @@
+﻿#include "renderer/DeferredRenderer.h"
+
+void DeferredRenderer::Initialize(RHIThread* rhiThread)
+{
+    rhiThread_ = rhiThread;
+    scene_.AddPrimitive({0});
+}
+
+void DeferredRenderer::RenderFrame()
+{
+    renderGraph_.Reset();
+    renderGraph_.AddPass(
+        "GBuffer",
+        [this](RenderGraphBuilder& builder)
+        {
+            gbufferPass_.Setup(builder, gbufferTargets_);
+        },
+        [this](RHICommandList& commandList)
+        {
+            DrawList drawList = scene_.BuildDrawList(view_);
+            gbufferPass_.Execute(commandList, gbufferTargets_, drawList);
+        });
+
+    renderGraph_.AddPass(
+        "Lighting",
+        [this](RenderGraphBuilder& builder)
+        {
+            lightPass_.Setup(builder, lightingTargets_, gbufferTargets_);
+        },
+        [this](RHICommandList& commandList)
+        {
+            lightPass_.Execute(commandList, lightingTargets_, gbufferTargets_);
+        });
+
+    rhiThread_->Enqueue([this](D3D12RHI& rhi)
+    {
+        renderGraph_.Compile(rhi);
+        RHICommandList& commandList = rhi.BeginFrame();
+        renderGraph_.Execute(commandList);
+        rhi.EndFrame();
+    });
+    rhiThread_->Flush();
+}
+
+void DeferredRenderer::Shutdown()
+{
+}

@@ -1,0 +1,14 @@
+﻿#pragma once
+
+#include "rhi/RHIThread.h"
+
+class DeferredRenderer
+{
+public:
+    void Initialize(RHIThread* rhiThread);
+    void RenderFrame();
+    void Shutdown();
+
+private:
+    RHIThread* rhiThread_ = nullptr;
+};

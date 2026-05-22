@@ -1,0 +1,6 @@
+﻿#include "rhi/RHIResources.h"
+
+RHITexture::RHITexture(const RHITextureDesc& desc)
+    : desc_(desc)
+{
+}

@@ -1,0 +1,92 @@
+﻿# DeferredRHI 设计文档
+
+## 目标
+- 使用 DX12 实现一个可扩展的延时渲染器骨架。
+- 线程模型模仿 UE：渲染线程驱动 RenderGraph/RenderPass，RHI 线程执行实际 API 调用。
+- 架构风格与 UE 的 RHI 设计一致：高层与低层分离，可扩展管线、视椎裁剪、资源管理、RenderGraph 等。
+
+## 架构概览
+
+```
+Engine
+ ├─ Window (平台窗口)
+ ├─ RenderThread (渲染线程，组织渲染管线)
+ │   └─ DeferredRenderer (延时渲染管线的高层入口)
+ └─ RHIThread (RHI线程，执行 DX12 命令)
+     └─ D3D12RHI (底层 API 封装)
+```
+
+### 线程模型
+- **RenderThread**：组织渲染帧，提交 RHI 命令队列。
+- **RHIThread**：串行执行所有 DX12 调用，保持 API 调用一致性。
+- **命令提交**：RenderThread 通过 `RHIThread::Enqueue` 提交闭包，`Flush` 等待完成，保证帧边界。
+
+### 模仿 UE 的分层
+- **Renderer 层**：只关心渲染逻辑和管线组织。
+- **RHI 层**：只提供最小 API 封装，不暴露渲染逻辑。
+- **Core 层**：引擎主循环、窗口与线程管理。
+
+## 目录结构
+```
+src/
+  core/
+    Engine.h/.cpp
+    Window.h/.cpp
+  renderer/
+    RenderThread.h/.cpp
+    DeferredRenderer.h/.cpp
+  rhi/
+    RHIThread.h/.cpp
+    D3D12RHI.h/.cpp
+```
+
+## 关键模块设计
+
+### Engine
+- 初始化窗口、RHIThread、RenderThread。
+- 主循环驱动渲染线程 Tick。
+
+### RenderThread
+- 初始化 Renderer。
+- 每帧驱动 DeferredRenderer::RenderFrame。
+
+### DeferredRenderer
+- 将延时渲染组织为多个阶段（目前为骨架）。
+- 使用 RHIThread 提交 RHI 命令。
+
+### RHIThread
+- 管理一个工作线程与命令队列。
+- `Enqueue` 提交闭包，`Flush` 等待当前队列清空。
+
+### D3D12RHI
+- 封装 DX12 初始化（Device/Queue/SwapChain/CommandList）。
+- BeginFrame/EndFrame 作为帧边界入口。
+
+## 可扩展点（未来工作）
+
+### 1. RenderGraph / Pass 系统
+- 在 DeferredRenderer 中维护 RenderPass 队列。
+- 每个 Pass 生成一批 RHI 命令。
+
+### 2. 资源抽象
+- 新增 RHITexture / RHIBuffer / RHIPipelineState。
+- 由 D3D12RHI 负责具体资源创建。
+
+### 3. 视椎裁剪
+- 引入 Scene / View / Primitive 列表。
+- RenderThread 对场景做剔除并生成 draw list。
+
+### 4. 多帧资源与同步
+- 增加 FrameContext / Fence。
+- 支持多帧提交和资源生命周期管理。
+
+## 开发计划（建议迭代）
+1. **基础框架**：完成线程模型与 DX12 初始化（当前）。
+2. **GBuffer**：添加 RenderTargets，输出 BaseColor/Normal/Depth。
+3. **Lighting Pass**：屏幕空间光照合成。
+4. **Material / PSO 系统**：模仿 UE 的 PSO 缓存与 shader 绑定。
+5. **视椎裁剪**：加入 Scene graph 与 culling 阶段。
+
+## 构建方式
+- CMake + MSVC。
+- 需启用 Windows SDK 与 DX12。

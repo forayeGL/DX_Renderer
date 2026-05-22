@@ -1,0 +1,55 @@
+﻿#pragma once
+
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#include <d3d12.h>
+#include <dxgi1_6.h>
+#include <wrl.h>
+#include <memory>
+#include <vector>
+#include "rhi/RHICommandList.h"
+#include "rhi/RHIResources.h"
+
+class D3D12RHI
+{
+public:
+    void Initialize(HWND hwnd);
+    void Shutdown();
+
+    RHICommandList& BeginFrame();
+    void EndFrame();
+
+    RHITexture* CreateTexture(const RHITextureDesc& desc);
+    void CreateRenderTargetViews(RHITexture& texture);
+    void CreateDepthStencilView(RHITexture& texture);
+    RHITexture* GetCurrentBackBuffer();
+    uint32_t GetWidth() const { return width_; }
+    uint32_t GetHeight() const { return height_; }
+
+private:
+    void CreateDevice();
+    void CreateSwapChain(HWND hwnd);
+    void CreateCommandObjects();
+    void CreateDescriptorHeaps();
+    void CreateSwapChainBuffers();
+    D3D12_CPU_DESCRIPTOR_HANDLE AllocateRtv();
+    D3D12_CPU_DESCRIPTOR_HANDLE AllocateDsv();
+
+    Microsoft::WRL::ComPtr<IDXGIFactory4> factory_;
+    Microsoft::WRL::ComPtr<ID3D12Device> device_;
+    Microsoft::WRL::ComPtr<ID3D12CommandQueue> commandQueue_;
+    Microsoft::WRL::ComPtr<IDXGISwapChain3> swapChain_;
+    Microsoft::WRL::ComPtr<ID3D12CommandAllocator> commandAllocator_;
+    Microsoft::WRL::ComPtr<ID3D12GraphicsCommandList> commandList_;
+    RHICommandList rhiCommandList_;
+    Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> rtvHeap_;
+    Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> dsvHeap_;
+    UINT rtvDescriptorSize_ = 0;
+    UINT dsvDescriptorSize_ = 0;
+    UINT rtvAllocated_ = 0;
+    UINT dsvAllocated_ = 0;
+    std::vector<std::unique_ptr<RHITexture>> backBuffers_;
+    UINT backBufferCount_ = 2;
+    uint32_t width_ = 1280;
+    uint32_t height_ = 720;
+};

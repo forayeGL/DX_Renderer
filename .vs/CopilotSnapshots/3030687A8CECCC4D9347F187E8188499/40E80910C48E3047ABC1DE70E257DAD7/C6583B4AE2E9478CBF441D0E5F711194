@@ -1,0 +1,44 @@
+﻿#pragma once
+
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#include <d3d12.h>
+#include <dxgi1_6.h>
+#include <wrl.h>
+#include "rhi/RHICommandList.h"
+
+class D3D12RHI
+{
+public:
+    void Initialize(HWND hwnd);
+    void Shutdown();
+
+    RHICommandList& BeginFrame();
+    void EndFrame();
+
+    RHITexture* CreateTexture(const RHITextureDesc& desc);
+    void CreateRenderTargetViews(RHITexture& texture);
+    void CreateDepthStencilView(RHITexture& texture);
+
+private:
+    void CreateDevice();
+    void CreateSwapChain(HWND hwnd);
+    void CreateCommandObjects();
+    void CreateDescriptorHeaps();
+    D3D12_CPU_DESCRIPTOR_HANDLE AllocateRtv();
+    D3D12_CPU_DESCRIPTOR_HANDLE AllocateDsv();
+
+    Microsoft::WRL::ComPtr<IDXGIFactory4> factory_;
+    Microsoft::WRL::ComPtr<ID3D12Device> device_;
+    Microsoft::WRL::ComPtr<ID3D12CommandQueue> commandQueue_;
+    Microsoft::WRL::ComPtr<IDXGISwapChain3> swapChain_;
+    Microsoft::WRL::ComPtr<ID3D12CommandAllocator> commandAllocator_;
+    Microsoft::WRL::ComPtr<ID3D12GraphicsCommandList> commandList_;
+    RHICommandList rhiCommandList_;
+    Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> rtvHeap_;
+    Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> dsvHeap_;
+    UINT rtvDescriptorSize_ = 0;
+    UINT dsvDescriptorSize_ = 0;
+    UINT rtvAllocated_ = 0;
+    UINT dsvAllocated_ = 0;
+};

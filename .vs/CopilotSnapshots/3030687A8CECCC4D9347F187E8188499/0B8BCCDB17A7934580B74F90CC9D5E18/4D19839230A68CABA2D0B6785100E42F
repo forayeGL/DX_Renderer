@@ -1,0 +1,103 @@
+﻿#include "renderer/DeferredRenderer.h"
+
+void DeferredRenderer::Initialize(RHIThread* rhiThread)
+{
+    rhiThread_ = rhiThread;
+    Primitive primitive;
+    primitive.id = 0;
+    primitive.position[0] = 0.0f;
+    primitive.position[1] = 0.0f;
+    primitive.position[2] = 2.0f;
+    primitive.boundsRadius = 1.0f;
+    scene_.AddPrimitive(primitive);
+
+    view_.position[0] = 0.0f;
+    view_.position[1] = 0.0f;
+    view_.position[2] = 0.0f;
+    view_.cullDistance = 500.0f;
+
+    RHIShader gbufferVs("GBufferVS");
+    RHIShader gbufferPs("GBufferPS");
+    RHIPipelineStateDesc gbufferDesc;
+    gbufferDesc.name = "GBufferPipeline";
+    gbufferDesc.vertexShader = &gbufferVs;
+    gbufferDesc.pixelShader = &gbufferPs;
+    gbufferPipeline_ = pipelineCache_.GetOrCreate(gbufferDesc);
+    gbufferPass_.SetPipeline(gbufferPipeline_);
+
+    RHIShader lightVs("LightVS");
+    RHIShader lightPs("LightPS");
+    RHIPipelineStateDesc lightDesc;
+    lightDesc.name = "LightPipeline";
+    lightDesc.vertexShader = &lightVs;
+    lightDesc.pixelShader = &lightPs;
+    lightPipeline_ = pipelineCache_.GetOrCreate(lightDesc);
+    lightPass_.SetPipeline(lightPipeline_);
+
+    RHIShader compositeVs("CompositeVS");
+    RHIShader compositePs("CompositePS");
+    RHIPipelineStateDesc compositeDesc;
+    compositeDesc.name = "CompositePipeline";
+    compositeDesc.vertexShader = &compositeVs;
+    compositeDesc.pixelShader = &compositePs;
+    compositePipeline_ = pipelineCache_.GetOrCreate(compositeDesc);
+    compositePass_.SetPipeline(compositePipeline_);
+}
+
+void DeferredRenderer::RenderFrame()
+{
+    renderGraph_.Reset();
+    renderGraph_.AddPass(
+        "GBuffer",
+        [this](RenderGraphBuilder& builder)
+        {
+            gbufferPass_.Setup(builder, gbufferTargets_);
+        },
+        [this](RHICommandList& commandList)
+        {
+            DrawList drawList = scene_.BuildDrawList(view_);
+            gbufferPass_.Execute(commandList, gbufferTargets_, drawList);
+        });
+
+    renderGraph_.AddPass(
+        "Lighting",
+        [this](RenderGraphBuilder& builder)
+        {
+            lightPass_.Setup(builder, lightingTargets_, gbufferTargets_);
+        },
+        [this](RHICommandList& commandList)
+        {
+            lightPass_.Execute(commandList, lightingTargets_, gbufferTargets_);
+        });
+
+    renderGraph_.AddPass(
+        "Composite",
+        [this](RenderGraphBuilder& builder)
+        {
+            compositePass_.Setup(builder, backBuffer_, lightingTargets_);
+        },
+        [this](RHICommandList& commandList)
+        {
+            compositePass_.Execute(commandList, backBuffer_, lightingTargets_);
+        });
+
+    rhiThread_->Enqueue([this](D3D12RHI& rhi)
+    {
+        RHICommandList& commandList = rhi.BeginFrame();
+        commandList.SetSrvHeap(rhi.GetSrvHeap());
+        commandList.SetRootSignature(rhi.GetRootSignature());
+        backBuffer_ = rhi.GetCurrentBackBuffer();
+        if (backBuffer_)
+        {
+            commandList.Transition(backBuffer_, backBuffer_->GetState(), RHIResourceState::RenderTarget);
+        }
+        renderGraph_.Compile(rhi);
+        renderGraph_.Execute(commandList);
+        rhi.EndFrame();
+    });
+    rhiThread_->Flush();
+}
+
+void DeferredRenderer::Shutdown()
+{
+}

@@ -1,0 +1,28 @@
+﻿#pragma once
+
+#include <string>
+#include <unordered_map>
+
+struct RHIPipelineStateDesc
+{
+    std::string name;
+};
+
+class RHIPipelineState
+{
+public:
+    explicit RHIPipelineState(const RHIPipelineStateDesc& desc);
+    const RHIPipelineStateDesc& GetDesc() const { return desc_; }
+
+private:
+    RHIPipelineStateDesc desc_;
+};
+
+class PipelineStateCache
+{
+public:
+    RHIPipelineState* GetOrCreate(const RHIPipelineStateDesc& desc);
+
+private:
+    std::unordered_map<std::string, RHIPipelineState> cache_;
+};

@@ -1,0 +1,19 @@
+﻿#pragma once
+
+#include <vector>
+#include <d3d12.h>
+#include "rhi/RHIResources.h"
+
+class RHICommandList
+{
+public:
+    void Reset(ID3D12GraphicsCommandList* commandList);
+    void SetRenderTargets(const RHIRenderTarget& targets);
+    void Transition(RHITexture* texture, RHIResourceState from, RHIResourceState to);
+    void Close();
+
+    ID3D12GraphicsCommandList* GetNative() const { return commandList_; }
+
+private:
+    ID3D12GraphicsCommandList* commandList_ = nullptr;
+};

@@ -1,0 +1,14 @@
+﻿#include "renderer/Scene.h"
+
+void Scene::AddPrimitive(const Primitive& primitive)
+{
+    primitives_.push_back(primitive);
+}
+
+DrawList Scene::BuildDrawList(const ViewInfo& view) const
+{
+    (void)view;
+    DrawList list;
+    list.primitives = primitives_;
+    return list;
+}

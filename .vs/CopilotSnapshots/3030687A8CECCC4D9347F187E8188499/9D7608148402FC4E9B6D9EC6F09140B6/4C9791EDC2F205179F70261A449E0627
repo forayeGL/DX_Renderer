@@ -1,0 +1,40 @@
+﻿#include "rhi/RHIPipelineState.h"
+
+RHIPipelineState::RHIPipelineState(const RHIPipelineStateDesc& desc)
+    : desc_(desc)
+{
+}
+
+RHIPipelineState* PipelineStateCache::GetOrCreate(const RHIPipelineStateDesc& desc)
+{
+    auto it = cache_.find(desc.name);
+    if (it != cache_.end())
+    {
+        return &it->second;
+    }
+
+    RHIPipelineStateDesc resolvedDesc = desc;
+    if (desc.vertexShader)
+    {
+        resolvedDesc.vertexShader = GetOrCreateShader(desc.vertexShader->GetName());
+    }
+    if (desc.pixelShader)
+    {
+        resolvedDesc.pixelShader = GetOrCreateShader(desc.pixelShader->GetName());
+    }
+
+    auto inserted = cache_.emplace(desc.name, RHIPipelineState(resolvedDesc));
+    return &inserted.first->second;
+}
+
+RHIShader* PipelineStateCache::GetOrCreateShader(const std::string& name)
+{
+    auto it = shaders_.find(name);
+    if (it != shaders_.end())
+    {
+        return &it->second;
+    }
+
+    auto inserted = shaders_.emplace(name, RHIShader(name));
+    return &inserted.first->second;
+}

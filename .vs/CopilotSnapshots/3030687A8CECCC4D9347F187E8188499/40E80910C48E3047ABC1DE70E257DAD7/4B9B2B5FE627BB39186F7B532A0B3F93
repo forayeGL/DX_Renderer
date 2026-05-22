@@ -1,0 +1,21 @@
+﻿#include "renderer/Passes/LightPass.h"
+
+void LightPass::Setup(RenderGraphBuilder& builder, RHIRenderTarget& lightingTargets, const RHIRenderTarget& gbufferTargets)
+{
+    RHITextureDesc lightingDesc;
+    lightingDesc.name = "Lighting";
+    lightingDesc.renderTarget = true;
+
+    lightingTargets.lighting = builder.CreateTexture(lightingDesc);
+
+    builder.Read(gbufferTargets.color);
+    builder.Read(gbufferTargets.normal);
+    builder.Read(gbufferTargets.depth);
+    builder.Write(lightingTargets.lighting);
+}
+
+void LightPass::Execute(RHICommandList& commandList, const RHIRenderTarget& gbufferTargets)
+{
+    (void)commandList;
+    (void)gbufferTargets;
+}

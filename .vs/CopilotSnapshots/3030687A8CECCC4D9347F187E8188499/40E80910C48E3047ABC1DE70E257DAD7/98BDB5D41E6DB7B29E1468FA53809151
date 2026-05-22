@@ -1,0 +1,28 @@
+﻿#pragma once
+
+#include <vector>
+
+struct Primitive
+{
+    int id = 0;
+};
+
+struct DrawList
+{
+    std::vector<Primitive> primitives;
+};
+
+struct ViewInfo
+{
+    float viewProjection[16] = {};
+};
+
+class Scene
+{
+public:
+    void AddPrimitive(const Primitive& primitive);
+    DrawList BuildDrawList(const ViewInfo& view) const;
+
+private:
+    std::vector<Primitive> primitives_;
+};

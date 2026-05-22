@@ -1,0 +1,30 @@
+﻿#include "core/Engine.h"
+
+bool Engine::Initialize()
+{
+    if (!window_.Initialize(1280, 720, L"DeferredRHI"))
+    {
+        return false;
+    }
+
+    rhiThread_.Initialize(window_.GetHWND());
+    renderThread_.Initialize(&rhiThread_);
+    return true;
+}
+
+void Engine::Run()
+{
+    bool running = true;
+    while (running)
+    {
+        running = window_.PumpMessages();
+        renderThread_.Tick();
+    }
+}
+
+void Engine::Shutdown()
+{
+    renderThread_.Shutdown();
+    rhiThread_.Shutdown();
+    window_.Shutdown();
+}

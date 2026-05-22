@@ -1,0 +1,81 @@
+﻿#include "renderer/RenderGraph.h"
+
+RenderPass::RenderPass(const std::string& name, SetupFunc setup, ExecuteFunc execute)
+    : name_(name)
+    , setup_(std::move(setup))
+    , execute_(std::move(execute))
+{
+}
+
+void RenderPass::Setup(RenderGraphBuilder& builder)
+{
+    if (setup_)
+    {
+        setup_(builder);
+    }
+}
+
+void RenderPass::Execute(RHICommandList& commandList)
+{
+    if (execute_)
+    {
+        execute_(commandList);
+    }
+}
+
+RenderGraphBuilder::RenderGraphBuilder(D3D12RHI& rhi, std::vector<RHITexture*>& textures)
+    : rhi_(rhi)
+    , ownedTextures_(textures)
+{
+}
+
+RHITexture* RenderGraphBuilder::CreateTexture(const RHITextureDesc& desc)
+{
+    auto* texture = rhi_.CreateTexture(desc);
+    ownedTextures_.push_back(texture);
+    return texture;
+}
+
+void RenderGraphBuilder::Read(RHITexture* texture)
+{
+    reads_.push_back(texture);
+}
+
+void RenderGraphBuilder::Write(RHITexture* texture)
+{
+    writes_.push_back(texture);
+}
+
+RenderPass& RenderGraph::AddPass(const std::string& name, RenderPass::SetupFunc setup, RenderPass::ExecuteFunc execute)
+{
+    passes_.emplace_back(name, std::move(setup), std::move(execute));
+    return passes_.back();
+}
+
+void RenderGraph::Compile(D3D12RHI& rhi)
+{
+    ownedTextures_.clear();
+    RenderGraphBuilder builder(rhi, ownedTextures_);
+    for (auto& pass : passes_)
+    {
+        pass.Setup(builder);
+    }
+}
+
+void RenderGraph::Execute(RHICommandList& commandList)
+{
+    for (auto& pass : passes_)
+    {
+        pass.Execute(commandList);
+    }
+}
+
+void RenderGraph::Reset()
+{
+    for (auto* texture : ownedTextures_)
+    {
+        delete texture;
+    }
+    ownedTextures_.clear();
+    passes_.clear();
+}

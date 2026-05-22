@@ -1,0 +1,41 @@
+﻿#pragma once
+
+static const char* kFullscreenTriangleVS = R"(
+struct VSOutput
+{
+    float4 position : SV_Position;
+    float2 uv : TEXCOORD0;
+};
+
+VSOutput main(uint vertexId : SV_VertexID)
+{
+    float2 pos = float2((vertexId << 1) & 2, vertexId & 2);
+    VSOutput output;
+    output.uv = pos;
+    output.position = float4(pos * float2(2.0f, -2.0f) + float2(-1.0f, 1.0f), 0.0f, 1.0f);
+    return output;
+}
+)";
+
+static const char* kLightingPS = R"(
+Texture2D BaseColor : register(t0);
+Texture2D Normal : register(t1);
+Texture2D Depth : register(t2);
+SamplerState Sampler0 : register(s0);
+
+float4 main(float4 position : SV_Position, float2 uv : TEXCOORD0) : SV_Target
+{
+    float3 baseColor = BaseColor.Sample(Sampler0, uv).rgb;
+    return float4(baseColor, 1.0f);
+}
+)";
+
+static const char* kCompositePS = R"(
+Texture2D Lighting : register(t0);
+SamplerState Sampler0 : register(s0);
+
+float4 main(float4 position : SV_Position, float2 uv : TEXCOORD0) : SV_Target
+{
+    return Lighting.Sample(Sampler0, uv);
+}
+)";

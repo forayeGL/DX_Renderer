@@ -1,0 +1,670 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\code\\UE_RHI_DX12\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\rhi\\RHICommandList.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\rhi\\RHICommandList.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\renderer\\DeferredRenderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\renderer\\DeferredRenderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\docs\\Design.md||{24510B54-A648-4D69-A6C5-F68CBDF07546}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:docs\\Design.md||{24510B54-A648-4D69-A6C5-F68CBDF07546}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\CMakeLists.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CMakeLists.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\core\\Engine.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\core\\Engine.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\core\\Engine.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\core\\Engine.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\core\\Window.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\core\\Window.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\core\\Window.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\core\\Window.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\rhi\\RHIThread.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\rhi\\RHIThread.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\rhi\\RHIThread.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\rhi\\RHIThread.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\rhi\\D3D12RHI.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\rhi\\D3D12RHI.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\rhi\\D3D12RHI.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\rhi\\D3D12RHI.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\renderer\\RenderThread.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\renderer\\RenderThread.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\renderer\\RenderThread.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\renderer\\RenderThread.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\renderer\\DeferredRenderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\renderer\\DeferredRenderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\rhi\\RHIResources.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\rhi\\RHIResources.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\rhi\\RHIResources.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\rhi\\RHIResources.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\rhi\\RHICommandList.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\rhi\\RHICommandList.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\rhi\\RHIPipelineState.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\rhi\\RHIPipelineState.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\rhi\\RHIPipelineState.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\rhi\\RHIPipelineState.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\renderer\\RenderGraph.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\renderer\\RenderGraph.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\renderer\\RenderGraph.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\renderer\\RenderGraph.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\renderer\\Scene.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\renderer\\Scene.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\renderer\\Scene.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\renderer\\Scene.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\renderer\\Passes\\GBufferPass.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\renderer\\Passes\\GBufferPass.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\renderer\\Passes\\GBufferPass.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\renderer\\Passes\\GBufferPass.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\renderer\\Passes\\LightPass.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\renderer\\Passes\\LightPass.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\renderer\\Passes\\LightPass.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\renderer\\Passes\\LightPass.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\rhi\\RHIShader.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\rhi\\RHIShader.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\rhi\\RHIShader.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\rhi\\RHIShader.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\renderer\\Passes\\CompositePass.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\renderer\\Passes\\CompositePass.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\renderer\\Passes\\CompositePass.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\renderer\\Passes\\CompositePass.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\rhi\\D3D12ShaderCompiler.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\rhi\\D3D12ShaderCompiler.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\renderer\\Shaders.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\renderer\\Shaders.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\renderer\\Shaders.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\renderer\\Shaders.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\rhi\\D3D12ShaderCompiler.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\rhi\\D3D12ShaderCompiler.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\code\\UE_RHI_DX12\\src\\renderer\\RenderConstants.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\renderer\\RenderConstants.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 8,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "RenderConstants.h",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\renderer\\RenderConstants.h",
+              "RelativeDocumentMoniker": "src\\renderer\\RenderConstants.h",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\renderer\\RenderConstants.h",
+              "RelativeToolTip": "src\\renderer\\RenderConstants.h",
+              "ViewState": "AgIAAA4AAAAAAAAAAABAwBwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-05-22T02:29:02.931Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "D3D12ShaderCompiler.cpp",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\rhi\\D3D12ShaderCompiler.cpp",
+              "RelativeDocumentMoniker": "src\\rhi\\D3D12ShaderCompiler.cpp",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\rhi\\D3D12ShaderCompiler.cpp",
+              "RelativeToolTip": "src\\rhi\\D3D12ShaderCompiler.cpp",
+              "ViewState": "AgIAABgAAAAAAAAAAABAwCMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-05-22T02:18:10.627Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "Shaders.h",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\renderer\\Shaders.h",
+              "RelativeDocumentMoniker": "src\\renderer\\Shaders.h",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\renderer\\Shaders.h",
+              "RelativeToolTip": "src\\renderer\\Shaders.h",
+              "ViewState": "AgIAADgAAAAAAAAAAABAwFgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-05-22T02:18:10.576Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "Shaders.cpp",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\renderer\\Shaders.cpp",
+              "RelativeDocumentMoniker": "src\\renderer\\Shaders.cpp",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\renderer\\Shaders.cpp",
+              "RelativeToolTip": "src\\renderer\\Shaders.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAADwvwEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-05-22T02:18:10.522Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "D3D12ShaderCompiler.h",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\rhi\\D3D12ShaderCompiler.h",
+              "RelativeDocumentMoniker": "src\\rhi\\D3D12ShaderCompiler.h",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\rhi\\D3D12ShaderCompiler.h",
+              "RelativeToolTip": "src\\rhi\\D3D12ShaderCompiler.h",
+              "ViewState": "AgIAABEAAAAAAAAAAABAwBUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-05-22T02:18:10.472Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "RHIPipelineState.cpp",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\rhi\\RHIPipelineState.cpp",
+              "RelativeDocumentMoniker": "src\\rhi\\RHIPipelineState.cpp",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\rhi\\RHIPipelineState.cpp",
+              "RelativeToolTip": "src\\rhi\\RHIPipelineState.cpp",
+              "ViewState": "AgIAAC8AAAAAAAAAAABAwEgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-05-22T01:49:58.504Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "RHIPipelineState.h",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\rhi\\RHIPipelineState.h",
+              "RelativeDocumentMoniker": "src\\rhi\\RHIPipelineState.h",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\rhi\\RHIPipelineState.h",
+              "RelativeToolTip": "src\\rhi\\RHIPipelineState.h",
+              "ViewState": "AgIAACAAAAAAAAAAAABAwD4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-05-22T01:49:55.632Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "RHICommandList.cpp",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\rhi\\RHICommandList.cpp",
+              "RelativeDocumentMoniker": "src\\rhi\\RHICommandList.cpp",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\rhi\\RHICommandList.cpp",
+              "RelativeToolTip": "src\\rhi\\RHICommandList.cpp",
+              "ViewState": "AgIAAIoAAAAAAAAAAAAswOIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-05-22T01:49:52.572Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "RenderGraph.h",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\renderer\\RenderGraph.h",
+              "RelativeDocumentMoniker": "src\\renderer\\RenderGraph.h",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\renderer\\RenderGraph.h",
+              "RelativeToolTip": "src\\renderer\\RenderGraph.h",
+              "ViewState": "AgIAADQAAAAAAAAAAABAwEgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-05-22T01:50:09.493Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "RHICommandList.h",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\rhi\\RHICommandList.h",
+              "RelativeDocumentMoniker": "src\\rhi\\RHICommandList.h",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\rhi\\RHICommandList.h",
+              "RelativeToolTip": "src\\rhi\\RHICommandList.h",
+              "ViewState": "AgIAACIAAAAAAAAAAABAwCcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-05-22T01:49:49.806Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "RHIResources.cpp",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\rhi\\RHIResources.cpp",
+              "RelativeDocumentMoniker": "src\\rhi\\RHIResources.cpp",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\rhi\\RHIResources.cpp",
+              "RelativeToolTip": "src\\rhi\\RHIResources.cpp",
+              "ViewState": "AgIAAAEAAAAAAAAAAABAwCAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-05-22T01:49:46.785Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Design.md",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\docs\\Design.md",
+              "RelativeDocumentMoniker": "docs\\Design.md",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\docs\\Design.md",
+              "RelativeToolTip": "docs\\Design.md",
+              "ViewState": "AgIAAJgAAAAAAAAAAAAYwLMAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-05-22T01:39:41.318Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "DeferredRenderer.cpp",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\renderer\\DeferredRenderer.cpp",
+              "RelativeDocumentMoniker": "src\\renderer\\DeferredRenderer.cpp",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\renderer\\DeferredRenderer.cpp",
+              "RelativeToolTip": "src\\renderer\\DeferredRenderer.cpp",
+              "ViewState": "AgIAAEIAAAAAAAAAAAASwKEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-05-22T01:39:31.313Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "RenderGraph.cpp",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\renderer\\RenderGraph.cpp",
+              "RelativeDocumentMoniker": "src\\renderer\\RenderGraph.cpp",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\renderer\\RenderGraph.cpp",
+              "RelativeToolTip": "src\\renderer\\RenderGraph.cpp",
+              "ViewState": "AgIAACQAAAAAAAAAAABAwNAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-05-22T01:50:13.804Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "CompositePass.cpp",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\renderer\\Passes\\CompositePass.cpp",
+              "RelativeDocumentMoniker": "src\\renderer\\Passes\\CompositePass.cpp",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\renderer\\Passes\\CompositePass.cpp",
+              "RelativeToolTip": "src\\renderer\\Passes\\CompositePass.cpp",
+              "ViewState": "AgIAABIAAAAAAAAAAABAwBYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-05-22T02:06:18.769Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "RHIResources.h",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\rhi\\RHIResources.h",
+              "RelativeDocumentMoniker": "src\\rhi\\RHIResources.h",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\rhi\\RHIResources.h",
+              "RelativeToolTip": "src\\rhi\\RHIResources.h",
+              "ViewState": "AgIAAFEAAAAAAAAAAABAwGMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-05-22T01:49:40.355Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "CompositePass.h",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\renderer\\Passes\\CompositePass.h",
+              "RelativeDocumentMoniker": "src\\renderer\\Passes\\CompositePass.h",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\renderer\\Passes\\CompositePass.h",
+              "RelativeToolTip": "src\\renderer\\Passes\\CompositePass.h",
+              "ViewState": "AgIAAAoAAAAAAAAAAABAwBAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-05-22T02:06:11.971Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "RHIShader.cpp",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\rhi\\RHIShader.cpp",
+              "RelativeDocumentMoniker": "src\\rhi\\RHIShader.cpp",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\rhi\\RHIShader.cpp",
+              "RelativeToolTip": "src\\rhi\\RHIShader.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAADwvwYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-05-22T02:00:01.594Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "RHIShader.h",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\rhi\\RHIShader.h",
+              "RelativeDocumentMoniker": "src\\rhi\\RHIShader.h",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\rhi\\RHIShader.h",
+              "RelativeToolTip": "src\\rhi\\RHIShader.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAADwvw0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-05-22T01:59:58.194Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "LightPass.cpp",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\renderer\\Passes\\LightPass.cpp",
+              "RelativeDocumentMoniker": "src\\renderer\\Passes\\LightPass.cpp",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\renderer\\Passes\\LightPass.cpp",
+              "RelativeToolTip": "src\\renderer\\Passes\\LightPass.cpp",
+              "ViewState": "AgIAACEAAAAAAAAAAABAwCsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-05-22T01:50:34.774Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "LightPass.h",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\renderer\\Passes\\LightPass.h",
+              "RelativeDocumentMoniker": "src\\renderer\\Passes\\LightPass.h",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\renderer\\Passes\\LightPass.h",
+              "RelativeToolTip": "src\\renderer\\Passes\\LightPass.h",
+              "ViewState": "AgIAAAsAAAAAAAAAAABAwBEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-05-22T01:50:29.111Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "GBufferPass.cpp",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\renderer\\Passes\\GBufferPass.cpp",
+              "RelativeDocumentMoniker": "src\\renderer\\Passes\\GBufferPass.cpp",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\renderer\\Passes\\GBufferPass.cpp",
+              "RelativeToolTip": "src\\renderer\\Passes\\GBufferPass.cpp",
+              "ViewState": "AgIAACUAAAAAAAAAAABAwDcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-05-22T01:50:25.148Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "GBufferPass.h",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\renderer\\Passes\\GBufferPass.h",
+              "RelativeDocumentMoniker": "src\\renderer\\Passes\\GBufferPass.h",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\renderer\\Passes\\GBufferPass.h",
+              "RelativeToolTip": "src\\renderer\\Passes\\GBufferPass.h",
+              "ViewState": "AgIAAA0AAAAAAAAAAABAwA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-05-22T01:50:21.37Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Scene.cpp",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\renderer\\Scene.cpp",
+              "RelativeDocumentMoniker": "src\\renderer\\Scene.cpp",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\renderer\\Scene.cpp",
+              "RelativeToolTip": "src\\renderer\\Scene.cpp",
+              "ViewState": "AgIAAAgAAAAAAAAAAABAwBkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-05-22T01:50:18.99Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "Scene.h",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\renderer\\Scene.h",
+              "RelativeDocumentMoniker": "src\\renderer\\Scene.h",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\renderer\\Scene.h",
+              "RelativeToolTip": "src\\renderer\\Scene.h",
+              "ViewState": "AgIAAAgAAAAAAAAAAABAwCAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-05-22T01:50:16.602Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "RenderThread.h",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\renderer\\RenderThread.h",
+              "RelativeDocumentMoniker": "src\\renderer\\RenderThread.h",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\renderer\\RenderThread.h",
+              "RelativeToolTip": "src\\renderer\\RenderThread.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAADwvxIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-05-22T01:39:24.015Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "D3D12RHI.cpp",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\rhi\\D3D12RHI.cpp",
+              "RelativeDocumentMoniker": "src\\rhi\\D3D12RHI.cpp",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\rhi\\D3D12RHI.cpp",
+              "RelativeToolTip": "src\\rhi\\D3D12RHI.cpp",
+              "ViewState": "AgIAACQBAAAAAAAAAABAwKcBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-05-22T01:39:20.669Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "D3D12RHI.h",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\rhi\\D3D12RHI.h",
+              "RelativeDocumentMoniker": "src\\rhi\\D3D12RHI.h",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\rhi\\D3D12RHI.h",
+              "RelativeToolTip": "src\\rhi\\D3D12RHI.h",
+              "ViewState": "AgIAACEAAAAAAAAAAABAwFEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-05-22T01:39:14.879Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "RHIThread.cpp",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\rhi\\RHIThread.cpp",
+              "RelativeDocumentMoniker": "src\\rhi\\RHIThread.cpp",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\rhi\\RHIThread.cpp",
+              "RelativeToolTip": "src\\rhi\\RHIThread.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAADwv0kAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-05-22T01:39:11.059Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "RHIThread.h",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\rhi\\RHIThread.h",
+              "RelativeDocumentMoniker": "src\\rhi\\RHIThread.h",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\rhi\\RHIThread.h",
+              "RelativeToolTip": "src\\rhi\\RHIThread.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAADwvyEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-05-22T01:39:06.22Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Window.cpp",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\core\\Window.cpp",
+              "RelativeDocumentMoniker": "src\\core\\Window.cpp",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\core\\Window.cpp",
+              "RelativeToolTip": "src\\core\\Window.cpp",
+              "ViewState": "AgIAACEAAAAAAAAAAABAwGQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-05-22T01:39:02.918Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Window.h",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\core\\Window.h",
+              "RelativeDocumentMoniker": "src\\core\\Window.h",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\core\\Window.h",
+              "RelativeToolTip": "src\\core\\Window.h",
+              "ViewState": "AgIAAAwAAAAAAAAAAABAwBcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-05-22T01:38:58.603Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Engine.cpp",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\core\\Engine.cpp",
+              "RelativeDocumentMoniker": "src\\core\\Engine.cpp",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\core\\Engine.cpp",
+              "RelativeToolTip": "src\\core\\Engine.cpp",
+              "ViewState": "AgIAAB0AAAAAAAAAAABAwCgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-05-22T01:38:55.887Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Engine.h",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\core\\Engine.h",
+              "RelativeDocumentMoniker": "src\\core\\Engine.h",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\core\\Engine.h",
+              "RelativeToolTip": "src\\core\\Engine.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAADwvxIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-05-22T01:38:52.452Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "CMakeLists.txt",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\CMakeLists.txt",
+              "RelativeDocumentMoniker": "CMakeLists.txt",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\CMakeLists.txt",
+              "RelativeToolTip": "CMakeLists.txt",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAYwB4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2026-05-22T01:38:47.134Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "main.cpp",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\main.cpp",
+              "RelativeDocumentMoniker": "src\\main.cpp",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\main.cpp",
+              "RelativeToolTip": "src\\main.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAADwvw4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-05-22T01:38:49.993Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "DeferredRenderer.h",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\renderer\\DeferredRenderer.h",
+              "RelativeDocumentMoniker": "src\\renderer\\DeferredRenderer.h",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\renderer\\DeferredRenderer.h",
+              "RelativeToolTip": "src\\renderer\\DeferredRenderer.h",
+              "ViewState": "AgIAAAoAAAAAAAAAAABAwC0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-05-22T01:39:28.811Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "RenderThread.cpp",
+              "DocumentMoniker": "D:\\code\\UE_RHI_DX12\\src\\renderer\\RenderThread.cpp",
+              "RelativeDocumentMoniker": "src\\renderer\\RenderThread.cpp",
+              "ToolTip": "D:\\code\\UE_RHI_DX12\\src\\renderer\\RenderThread.cpp",
+              "RelativeToolTip": "src\\renderer\\RenderThread.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAADwvx0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-05-22T01:39:26.78Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

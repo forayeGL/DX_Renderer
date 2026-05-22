@@ -1,0 +1,33 @@
+﻿#pragma once
+
+#include <string>
+#include <unordered_map>
+#include "rhi/RHIShader.h"
+
+struct RHIPipelineStateDesc
+{
+    std::string name;
+    RHIShader* vertexShader = nullptr;
+    RHIShader* pixelShader = nullptr;
+};
+
+class RHIPipelineState
+{
+public:
+    explicit RHIPipelineState(const RHIPipelineStateDesc& desc);
+    const RHIPipelineStateDesc& GetDesc() const { return desc_; }
+
+private:
+    RHIPipelineStateDesc desc_;
+};
+
+class PipelineStateCache
+{
+public:
+    RHIPipelineState* GetOrCreate(const RHIPipelineStateDesc& desc);
+
+private:
+    std::unordered_map<std::string, RHIPipelineState> cache_;
+    std::unordered_map<std::string, RHIShader> shaders_;
+    RHIShader* GetOrCreateShader(const std::string& name);
+};
